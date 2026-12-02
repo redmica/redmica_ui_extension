@@ -44,14 +44,11 @@ erDiagram
 ```
 
 > [!IMPORTANT]
-> Redmine core now supports rendering Mermaid code blocks as diagrams ([Feature #44425](https://www.redmine.org/issues/44425)).
-> As a result, this plugin keeps only the Mermaid macro, for backward compatibility.
+> Since v1.0.0, Mermaid diagrams are rendered by Redmine core ([Feature #44425](https://www.redmine.org/issues/44425)), and this plugin keeps only the Mermaid macro for backward compatibility.
 >
-> **To render Mermaid diagrams with this version of the plugin, use a version of Redmine/RedMica that includes the feature to render Mermaid code blocks as diagrams, and install Mermaid.js by following the instructions in `doc/INSTALL` of your Redmine/RedMica.**
+> **To render Mermaid diagrams, install Mermaid.js by following the instructions in `doc/INSTALL` of your Redmine/RedMica.** If Mermaid.js is not installed, the Mermaid macro is displayed as a plain code block.
 >
-> If Mermaid.js is not installed, or if your Redmine/RedMica version does not include the feature to render Mermaid code blocks as diagrams, the Mermaid macro is displayed as a plain code block.
->
-> **To use Mermaid diagrams with a Redmine/RedMica version that does not include the feature to render Mermaid code blocks as diagrams, use the [v0.6.0](https://github.com/redmica/redmica_ui_extension/tree/v0.6.0) tag of this plugin.**
+> If your Redmine does not support rendering Mermaid code blocks (Redmine 7.0 or earlier), use [v0.6.0](https://github.com/redmica/redmica_ui_extension/tree/v0.6.0) of this plugin.
 
 <kbd><img src="https://github.com/redmica/redmica_ui_extension/blob/images/demo_mermaid_macro.png" /></kbd>
 
@@ -73,7 +70,15 @@ Download a release from [Releases](https://github.com/redmica/redmica_ui_extensi
 If you use Git, you can clone the repository directly by specifying the version tag.
 
 ```bash
-$ git clone -b <version-tag (e.g. v0.6.0)> https://github.com/redmica/redmica_ui_extension.git /path/to/redmine/plugins/redmica_ui_extension
+$ git clone -b <version-tag (e.g. v1.0.0)> https://github.com/redmica/redmica_ui_extension.git /path/to/redmine/plugins/redmica_ui_extension
+```
+
+### For Redmine 6.0 to 7.0
+
+Use v0.6.0 of this plugin.
+
+```bash
+$ git clone -b v0.6.0 https://github.com/redmica/redmica_ui_extension.git /path/to/redmine/plugins/redmica_ui_extension
 ```
 
 ## Test
