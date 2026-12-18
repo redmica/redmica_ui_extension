@@ -1,0 +1,61 @@
+name: Run tests
+
+on:
+  workflow_call:
+    inputs:
+      plugin-ref:
+        description: Git ref of the plugin to test
+        required: false
+        type: string
+      redmica-version:
+        description: Git ref of RedMica to test against
+        required: true
+        type: string
+      ruby-version:
+        description: Ruby version used by the test
+        required: true
+        type: string
+
+env:
+  PLUGIN_PATH: plugins/redmica_ui_extension
+  RAILS_ENV: test
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up RedMica
+        uses: hidakatsuya/action-setup-redmine@v4.1.0
+        with:
+          repository: "redmica/redmica"
+          version: ${{ inputs.redmica-version }}
+          ruby-version: ${{ inputs.ruby-version }}
+          database: "postgres:14"
+
+      - name: Checkout plugin
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.plugin-ref }}
+          path: ${{ env.PLUGIN_PATH }}
+
+      - name: Set up plugin
+        run: bundle install
+
+      - name: Install Mermaid.js
+        run: bin/rails redmine:mermaid:install
+
+      - name: Install Playwright dependencies
+        run: |
+          npm --prefix "$PLUGIN_PATH" install
+          npx --prefix "$PLUGIN_PATH" playwright install chromium
+          npx --prefix "$PLUGIN_PATH" playwright install-deps
+
+      - name: Run tests
+        run: bundle exec rake test TEST="$PLUGIN_PATH/test"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: screenshots-${{ inputs.redmica-version }}
+          path: tmp/screenshots
