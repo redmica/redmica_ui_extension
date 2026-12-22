@@ -81,3 +81,8 @@ li.select2-results__option--highlighted[role="option"][aria-selected] {
   box-shadow: 0 3px 3px 0 rgba(0, 0, 0, .5);
   border: none;
 }
+
+/* Prevent the dropdown from being clipped by the modal dialog */
+dialog.modal:has(> .select2-container--open) {
+  overflow: visible;
+}

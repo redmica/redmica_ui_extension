@@ -34,15 +34,6 @@ $(function() {
 
   initAssignToMeLink();
 
-  // Fix Select2 search broken inside jQuery UI modal Dialog( https://github.com/select2/select2/issues/1246 )
-  if ($.ui && $.ui.dialog && $.ui.dialog.prototype._allowInteraction) {
-    var ui_dialog_interaction = $.ui.dialog.prototype._allowInteraction;
-    $.ui.dialog.prototype._allowInteraction = function(e) {
-      if ($(e.target).closest('.select2-dropdown').length) { return true; }
-      return ui_dialog_interaction.apply(this, arguments);
-    };
-  };
-
   // Supports change of select box by filter function
   if ($('#query_form_with_buttons').length || $('form#query-form').length || $('form#query_form').length) {
     var oldAddFilter = window.addFilter;
@@ -77,9 +68,12 @@ function replaceSelect2() {
       var selectInTabular = $('.tabular .splitcontent select:not([multiple]):not([data-remote]):not(.select2-hidden-accessible)');
     }
     if (selectInTabular.length) {
-      selectInTabular.select2({
-        width: 'style',
-        dropdownAutoWidth: true
+      selectInTabular.each(function() {
+        $(this).select2({
+          width: 'style',
+          dropdownAutoWidth: true,
+          dropdownParent: dropdownParentFor(this)
+        });
       }).on('select2:select', function() {
         retriggerChangeIfNativeEventExists($(this));
       });
@@ -87,8 +81,11 @@ function replaceSelect2() {
 
     var other = $('select:not([multiple]):not([data-remote]):not(.select2-hidden-accessible)');
     if (other.length) {
-      other.select2({
-        dropdownAutoWidth: true
+      other.each(function() {
+        $(this).select2({
+          dropdownAutoWidth: true,
+          dropdownParent: dropdownParentFor(this)
+        });
       }).on('select2:select', function() {
         retriggerChangeIfNativeEventExists($(this));
       });
@@ -99,6 +96,13 @@ function replaceSelect2() {
       excludedSelect.select2('destroy');
     }
   }
+}
+
+// Select2 appends its dropdown to body by default, where it is hidden behind
+// a modal dialog shown in the top layer.
+function dropdownParentFor(select) {
+  var modal = $(select).closest('dialog.modal');
+  return modal.length ? modal : $(document.body);
 }
 
 // Changed for a change event to occur when change a value in #issue_assigned_to_id.

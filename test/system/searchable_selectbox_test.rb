@@ -105,4 +105,20 @@ class SearchableSelectboxTest < PlaywrightSystemTestCase
       assert_equal 2, page.all(:css, 'table.issues.list tr').size
     end
   end
+
+  def test_select2_in_modal_dialog
+    with_settings :plugin_redmica_ui_extension => {'searchable_selectbox' => {'enabled' => 1}} do
+      log_user('jsmith', 'jsmith')
+      visit '/issues/1/edit'
+
+      find('a[title="New version"]').click
+      within '#ajax-modal' do
+        fill_in 'Name', :with => 'Select2 in modal'
+        find('#version_sharing + .select2').click
+      end
+      find('.select2-results__option', text: 'With subprojects').click
+
+      assert_equal 'With subprojects', find('#version_sharing + .select2').text
+    end
+  end
 end
