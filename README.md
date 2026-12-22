@@ -94,6 +94,16 @@ $ npx --prefix plugins/redmica_ui_extension playwright install-deps
 $ RAILS_ENV=test bundle exec rake test TEST=plugins/redmica_ui_extension/test
 ```
 
+## Releasing
+
+The `master` branch is used for development, and the `stable` branch is used for releases.
+
+1. Bump the version in `init.rb`
+2. Ensure all tests pass on `master`
+3. Merge `master` into `stable`
+4. Ensure all tests pass on `stable`
+5. Create a tag on `stable`, then create a release from that tag
+
 ## Libraries included
 
 - Select2 4.0.13
